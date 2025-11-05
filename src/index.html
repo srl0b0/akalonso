@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Ordenadores</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Barra lateral de navegación -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h1>Gestión IT</h1>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-section="entrega">
+                    <span class="icon">📦</span>
+                    <span>Entrega de Ordenadores</span>
+                </li>
+                <li class="nav-item" data-section="devolucion">
+                    <span class="icon">↩️</span>
+                    <span>Devolución de Ordenadores</span>
+                </li>
+                <li class="nav-item" data-section="cambio">
+                    <span class="icon">🔄</span>
+                    <span>Cambio de Ordenadores</span>
+                </li>
+                <li class="nav-item" data-section="alta-usuarios">
+                    <span class="icon">👤</span>
+                    <span>Alta de Usuarios</span>
+                </li>
+                <li class="nav-item" data-section="configuracion">
+                    <span class="icon">⚙️</span>
+                    <span>Configuración</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Área de contenido principal -->
+        <main class="main-content">
+            <!-- Sección: Entrega de Ordenadores -->
+            <section id="entrega" class="content-section active">
+                <div class="section-header">
+                    <h2>Entrega de Ordenadores</h2>
+                    <p>Complete los datos para generar la hoja de entrega</p>
+                </div>
+                <form id="form-entrega" class="form-container">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="entrega-nombre">Nombre del Empleado *</label>
+                            <input type="text" id="entrega-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="entrega-dni">DNI/NIE *</label>
+                            <input type="text" id="entrega-dni" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="entrega-departamento">Departamento *</label>
+                            <input type="text" id="entrega-departamento" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="entrega-fecha">Fecha de Entrega *</label>
+                            <input type="date" id="entrega-fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="entrega-tipo">Tipo de Equipo *</label>
+                            <select id="entrega-tipo" required>
+                                <option value="">Seleccione...</option>
+                                <option value="Portátil">Portátil</option>
+                                <option value="Sobremesa">Sobremesa</option>
+                                <option value="Workstation">Workstation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="entrega-marca">Marca *</label>
+                            <input type="text" id="entrega-marca" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="entrega-modelo">Modelo *</label>
+                            <input type="text" id="entrega-modelo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="entrega-serie">Número de Serie *</label>
+                            <input type="text" id="entrega-serie" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="entrega-procesador">Procesador</label>
+                            <input type="text" id="entrega-procesador">
+                        </div>
+                        <div class="form-group">
+                            <label for="entrega-ram">RAM</label>
+                            <input type="text" id="entrega-ram" placeholder="ej. 16GB">
+                        </div>
+                        <div class="form-group">
+                            <label for="entrega-disco">Disco Duro</label>
+                            <input type="text" id="entrega-disco" placeholder="ej. 512GB SSD">
+                        </div>
+                        <div class="form-group">
+                            <label for="entrega-so">Sistema Operativo</label>
+                            <input type="text" id="entrega-so" placeholder="ej. Windows 11 Pro">
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="entrega-accesorios">Accesorios Incluidos</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" value="Ratón"> Ratón</label>
+                            <label><input type="checkbox" value="Teclado"> Teclado</label>
+                            <label><input type="checkbox" value="Monitor"> Monitor</label>
+                            <label><input type="checkbox" value="Cargador"> Cargador</label>
+                            <label><input type="checkbox" value="Maletín"> Maletín</label>
+                            <label><input type="checkbox" value="Dock Station"> Dock Station</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="entrega-observaciones">Observaciones</label>
+                        <textarea id="entrega-observaciones" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm('form-entrega')">Limpiar</button>
+                        <button type="submit" class="btn btn-primary">Generar Hoja de Entrega</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Sección: Devolución de Ordenadores -->
+            <section id="devolucion" class="content-section">
+                <div class="section-header">
+                    <h2>Devolución de Ordenadores</h2>
+                    <p>Complete los datos para generar la hoja de devolución</p>
+                </div>
+                <form id="form-devolucion" class="form-container">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="devolucion-nombre">Nombre del Empleado *</label>
+                            <input type="text" id="devolucion-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="devolucion-dni">DNI/NIE *</label>
+                            <input type="text" id="devolucion-dni" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="devolucion-departamento">Departamento *</label>
+                            <input type="text" id="devolucion-departamento" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="devolucion-fecha">Fecha de Devolución *</label>
+                            <input type="date" id="devolucion-fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="devolucion-serie">Número de Serie del Equipo *</label>
+                            <input type="text" id="devolucion-serie" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="devolucion-motivo">Motivo de Devolución *</label>
+                            <select id="devolucion-motivo" required>
+                                <option value="">Seleccione...</option>
+                                <option value="Baja del empleado">Baja del empleado</option>
+                                <option value="Cambio de equipo">Cambio de equipo</option>
+                                <option value="Equipo averiado">Equipo averiado</option>
+                                <option value="Fin de proyecto">Fin de proyecto</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Estado del Equipo *</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="devolucion-estado" value="Excelente" required> Excelente</label>
+                            <label><input type="radio" name="devolucion-estado" value="Bueno"> Bueno</label>
+                            <label><input type="radio" name="devolucion-estado" value="Regular"> Regular</label>
+                            <label><input type="radio" name="devolucion-estado" value="Defectuoso"> Defectuoso</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="devolucion-accesorios">Accesorios Devueltos</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" value="Ratón"> Ratón</label>
+                            <label><input type="checkbox" value="Teclado"> Teclado</label>
+                            <label><input type="checkbox" value="Monitor"> Monitor</label>
+                            <label><input type="checkbox" value="Cargador"> Cargador</label>
+                            <label><input type="checkbox" value="Maletín"> Maletín</label>
+                            <label><input type="checkbox" value="Dock Station"> Dock Station</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="devolucion-observaciones">Observaciones / Daños Detectados</label>
+                        <textarea id="devolucion-observaciones" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm('form-devolucion')">Limpiar</button>
+                        <button type="submit" class="btn btn-primary">Generar Hoja de Devolución</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Sección: Cambio de Ordenadores -->
+            <section id="cambio" class="content-section">
+                <div class="section-header">
+                    <h2>Cambio de Ordenadores</h2>
+                    <p>Complete los datos para generar la hoja de cambio</p>
+                </div>
+                <form id="form-cambio" class="form-container">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="cambio-nombre">Nombre del Empleado *</label>
+                            <input type="text" id="cambio-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cambio-dni">DNI/NIE *</label>
+                            <input type="text" id="cambio-dni" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cambio-departamento">Departamento *</label>
+                            <input type="text" id="cambio-departamento" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cambio-fecha">Fecha de Cambio *</label>
+                            <input type="date" id="cambio-fecha" required>
+                        </div>
+                    </div>
+
+                    <h3 class="subsection-title">Equipo Antiguo (Devolución)</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="cambio-serie-antiguo">Número de Serie *</label>
+                            <input type="text" id="cambio-serie-antiguo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cambio-marca-antiguo">Marca</label>
+                            <input type="text" id="cambio-marca-antiguo">
+                        </div>
+                        <div class="form-group">
+                            <label for="cambio-modelo-antiguo">Modelo</label>
+                            <input type="text" id="cambio-modelo-antiguo">
+                        </div>
+                        <div class="form-group">
+                            <label>Estado del Equipo Antiguo</label>
+                            <select id="cambio-estado-antiguo">
+                                <option value="Excelente">Excelente</option>
+                                <option value="Bueno" selected>Bueno</option>
+                                <option value="Regular">Regular</option>
+                                <option value="Defectuoso">Defectuoso</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h3 class="subsection-title">Equipo Nuevo (Entrega)</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="cambio-tipo-nuevo">Tipo de Equipo *</label>
+                            <select id="cambio-tipo-nuevo" required>
+                                <option value="">Seleccione...</option>
+                                <option value="Portátil">Portátil</option>
+                                <option value="Sobremesa">Sobremesa</option>
+                                <option value="Workstation">Workstation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cambio-marca-nuevo">Marca *</label>
+                            <input type="text" id="cambio-marca-nuevo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cambio-modelo-nuevo">Modelo *</label>
+                            <input type="text" id="cambio-modelo-nuevo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cambio-serie-nuevo">Número de Serie *</label>
+                            <input type="text" id="cambio-serie-nuevo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cambio-procesador-nuevo">Procesador</label>
+                            <input type="text" id="cambio-procesador-nuevo">
+                        </div>
+                        <div class="form-group">
+                            <label for="cambio-ram-nuevo">RAM</label>
+                            <input type="text" id="cambio-ram-nuevo" placeholder="ej. 16GB">
+                        </div>
+                        <div class="form-group">
+                            <label for="cambio-disco-nuevo">Disco Duro</label>
+                            <input type="text" id="cambio-disco-nuevo" placeholder="ej. 512GB SSD">
+                        </div>
+                        <div class="form-group">
+                            <label for="cambio-so-nuevo">Sistema Operativo</label>
+                            <input type="text" id="cambio-so-nuevo" placeholder="ej. Windows 11 Pro">
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="cambio-motivo">Motivo del Cambio *</label>
+                        <select id="cambio-motivo" required>
+                            <option value="">Seleccione...</option>
+                            <option value="Actualización de hardware">Actualización de hardware</option>
+                            <option value="Equipo averiado">Equipo averiado</option>
+                            <option value="Necesidades del puesto">Necesidades del puesto</option>
+                            <option value="Fin de vida útil">Fin de vida útil</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="cambio-observaciones">Observaciones</label>
+                        <textarea id="cambio-observaciones" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm('form-cambio')">Limpiar</button>
+                        <button type="submit" class="btn btn-primary">Generar Hoja de Cambio</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Sección: Alta de Usuarios -->
+            <section id="alta-usuarios" class="content-section">
+                <div class="section-header">
+                    <h2>Alta de Usuarios</h2>
+                    <p>Complete los datos para crear un nuevo usuario</p>
+                </div>
+                <form id="form-alta-usuarios" class="form-container">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="usuario-nombre">Nombre Completo *</label>
+                            <input type="text" id="usuario-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="usuario-dni">DNI/NIE *</label>
+                            <input type="text" id="usuario-dni" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="usuario-email">Email Corporativo *</label>
+                            <input type="email" id="usuario-email" required placeholder="usuario@empresa.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="usuario-departamento">Departamento *</label>
+                            <input type="text" id="usuario-departamento" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="usuario-puesto">Puesto de Trabajo *</label>
+                            <input type="text" id="usuario-puesto" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="usuario-fecha-alta">Fecha de Alta *</label>
+                            <input type="date" id="usuario-fecha-alta" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="usuario-nombre-usuario">Nombre de Usuario *</label>
+                            <input type="text" id="usuario-nombre-usuario" required placeholder="ej. jdoe">
+                        </div>
+                        <div class="form-group">
+                            <label for="usuario-telefono">Teléfono</label>
+                            <input type="tel" id="usuario-telefono" placeholder="ej. +34 600 123 456">
+                        </div>
+                    </div>
+
+                    <div class="password-section">
+                        <h3 class="subsection-title">Contraseña Temporal</h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="usuario-password">Contraseña Generada *</label>
+                                <div class="password-input-group">
+                                    <input type="text" id="usuario-password" required readonly>
+                                    <button type="button" class="btn btn-icon" onclick="generatePassword()" title="Generar nueva contraseña">
+                                        🔄
+                                    </button>
+                                    <button type="button" class="btn btn-icon" onclick="copyToClipboard('usuario-password')" title="Copiar contraseña">
+                                        📋
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="usuario-permisos">Permisos y Accesos Requeridos</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" value="Email"> Email</label>
+                            <label><input type="checkbox" value="VPN"> VPN</label>
+                            <label><input type="checkbox" value="Red Interna"> Red Interna</label>
+                            <label><input type="checkbox" value="ERP"> ERP</label>
+                            <label><input type="checkbox" value="CRM"> CRM</label>
+                            <label><input type="checkbox" value="SharePoint"> SharePoint</label>
+                            <label><input type="checkbox" value="Teams"> Teams</label>
+                            <label><input type="checkbox" value="Administrador"> Administrador</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="usuario-observaciones">Observaciones</label>
+                        <textarea id="usuario-observaciones" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm('form-alta-usuarios')">Limpiar</button>
+                        <button type="submit" class="btn btn-primary">Generar Hoja de Alta</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Sección: Configuración -->
+            <section id="configuracion" class="content-section">
+                <div class="section-header">
+                    <h2>Configuración</h2>
+                    <p>Configure los parámetros de generación de contraseñas</p>
+                </div>
+                <div class="form-container">
+                    <h3 class="subsection-title">Complejidad de Contraseñas</h3>
+
+                    <div class="form-group">
+                        <label for="config-length">Longitud de la Contraseña: <span id="length-value">12</span></label>
+                        <input type="range" id="config-length" min="8" max="32" value="12" oninput="updateLengthValue(this.value)">
+                        <small>Mínimo 8 caracteres, máximo 32 caracteres</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Caracteres a Incluir:</label>
+                        <div class="checkbox-group-vertical">
+                            <label>
+                                <input type="checkbox" id="config-uppercase" checked>
+                                Mayúsculas (A-Z)
+                            </label>
+                            <label>
+                                <input type="checkbox" id="config-lowercase" checked>
+                                Minúsculas (a-z)
+                            </label>
+                            <label>
+                                <input type="checkbox" id="config-numbers" checked>
+                                Números (0-9)
+                            </label>
+                            <label>
+                                <input type="checkbox" id="config-special" checked>
+                                Caracteres Especiales (!@#$%^&*()_+-=[]{}|;:,.<>?)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="config-special-chars">Caracteres Especiales Personalizados:</label>
+                        <input type="text" id="config-special-chars" value="!@#$%^&*()_+-=[]{}|;:,.<>?">
+                        <small>Defina qué caracteres especiales se usarán en las contraseñas</small>
+                    </div>
+
+                    <div class="config-preview">
+                        <h4>Vista Previa:</h4>
+                        <div class="preview-password" id="preview-password">Haga clic en "Generar Ejemplo"</div>
+                        <button type="button" class="btn btn-secondary" onclick="generatePreviewPassword()">Generar Ejemplo</button>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetConfig()">Restaurar Valores por Defecto</button>
+                        <button type="button" class="btn btn-primary" onclick="saveConfiguration()">Guardar Configuración</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast para notificaciones -->
+    <div id="toast" class="toast"></div>
+
+    <script src="utils/password-generator.js"></script>
+    <script src="utils/pdf-generator.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>
